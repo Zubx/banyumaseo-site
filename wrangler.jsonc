@@ -4,6 +4,8 @@
   "name": "banyumaseo-site",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Alamat yang tidak ada: sajikan dist/404.html dengan status 404.
+    "not_found_handling": "404-page"
   }
 }

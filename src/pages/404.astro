@@ -1,0 +1,41 @@
+---
+// Halaman 404. Cloudflare menyajikannya untuk alamat yang tidak ada (wrangler.jsonc: not_found_handling = "404-page").
+import Base from '../layouts/Base.astro';
+import IkonChat from '../components/IkonChat.astro';
+import { waLink } from '../config';
+
+const tujuan = [
+  { href: '/jasa-pembuatan-website/', judul: 'Jasa pembuatan website', isi: 'Landing page dan company profile, hosting gratis.' },
+  { href: '/jasa-seo/', judul: 'Jasa SEO bulanan', isi: 'Mulai dari paket Google Maps.' },
+  { href: '/blog/', judul: 'Blog', isi: 'Panduan website dan Google untuk pemilik usaha.' },
+];
+---
+<Base title="Halaman tidak ditemukan" description="Alamat yang Anda buka tidak ada di situs BanyumaSEO." noindex>
+  <section class="section">
+    <div class="container narrow">
+      <p class="kode" aria-hidden="true">404</p>
+      <h1>Halaman ini tidak ditemukan</h1>
+      <p class="lead">Mungkin alamatnya salah ketik, atau halamannya sudah dipindah. Coba mulai dari salah satu halaman berikut.</p>
+      <p class="aksi">
+        <a class="btn btn--primary" href="/">Kembali ke beranda</a>
+        <a class="btn btn--secondary" href={waLink('Halo BanyumaSEO, saya mencari halaman di situs Anda tapi tidak ketemu.')} rel="noopener"><IkonChat />Tanya lewat WA</a>
+      </p>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="container">
+      <div class="grid-3">
+        {tujuan.map((t) => <a class="kotak tujuan" href={t.href}><strong>{t.judul} →</strong><span class="small muted">{t.isi}</span></a>)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .kode { margin: 0; font-size: clamp(4.5rem, 14vw, 8rem); font-weight: var(--bseo-font-weight-heavy); line-height: 1; letter-spacing: -0.04em; color: var(--bseo-primary); }
+  .aksi { display: flex; flex-wrap: wrap; gap: var(--bseo-space-3); margin-top: var(--bseo-space-5); }
+  .grid-3 { margin-top: 0; }
+  .tujuan { display: flex; flex-direction: column; gap: var(--bseo-space-2); color: var(--bseo-ink); text-decoration: none; }
+  .tujuan strong { color: var(--bseo-primary); }
+  .tujuan:hover, .tujuan:focus-visible { border-color: var(--bseo-primary); }
+</style>
