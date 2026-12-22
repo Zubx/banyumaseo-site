@@ -1,9 +1,12 @@
-# Cloudflare Pages. URL *.pages.dev (produksi dan preview) tidak boleh terindeks:
-# hanya domain sendiri yang diindeks Google.
+# URL bawaan Cloudflare (*.pages.dev untuk Pages, *.workers.dev untuk Workers), produksi dan
+# preview, tidak boleh terindeks: hanya domain sendiri yang diindeks Google.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
 https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:worker.:akun.workers.dev/*
   X-Robots-Tag: noindex
 
 /design-system/*

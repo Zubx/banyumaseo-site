@@ -1,0 +1,9 @@
+// Konfigurasi Cloudflare Workers (static assets). Situs ini statis: tidak ada kode server,
+// Worker hanya menyajikan isi dist/. _headers dan _redirects di public/ tetap berlaku.
+{
+  "name": "banyumaseo-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
