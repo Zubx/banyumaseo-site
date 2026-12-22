@@ -1,0 +1,19 @@
+---
+interface Props { href: string; judul: string; ringkas: string; tanggal: Date; menit?: number }
+const { href, judul, ringkas, tanggal, menit } = Astro.props;
+const tgl = tanggal.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<article class="artikel">
+  <p class="small muted meta"><time datetime={tanggal.toISOString().slice(0, 10)}>{tgl}</time>{menit && ` · ${menit} menit baca`}</p>
+  <h3><a href={href}>{judul}</a></h3>
+  <p class="muted">{ringkas}</p>
+</article>
+<style>
+  .artikel { position: relative; padding: var(--bseo-space-5); border: 1px solid var(--bseo-line); border-radius: var(--bseo-radius-card); background: var(--bseo-raised); transition: border-color .15s ease; }
+  .artikel:hover { border-color: var(--bseo-primary); }
+  .meta { margin-bottom: var(--bseo-space-2); }
+  h3 a { color: var(--bseo-ink); text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  h3 a:focus-visible::after { box-shadow: var(--bseo-shadow-focus); }
+  p:last-child { margin: 0; }
+</style>

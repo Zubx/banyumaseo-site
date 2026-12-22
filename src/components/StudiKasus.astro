@@ -1,0 +1,31 @@
+---
+// Studi kasus: masalah → yang dikerjakan → angka. contoh=true untuk demo fiktif (wajib ditandai).
+interface Props {
+  judul: string;
+  masalah: string;
+  dikerjakan: string[];
+  angka: { nilai: string; label: string }[];
+  sumber: string;   // dari mana angkanya, supaya bisa dicek
+  contoh?: boolean;
+}
+const { judul, masalah, dikerjakan, angka, sumber, contoh = false } = Astro.props;
+---
+<article class="kasus">
+  {contoh && <span class="status status--warning"><span aria-hidden="true">⏸</span>Contoh, bukan klien nyata</span>}
+  <h3>{judul}</h3>
+  <p><strong>Masalah:</strong> {masalah}</p>
+  <p><strong>Yang dikerjakan:</strong></p>
+  <ul>{dikerjakan.map((d) => <li>{d}</li>)}</ul>
+  <dl class="angka">
+    {angka.map((a) => <div><dt class="small muted">{a.label}</dt><dd class="tabular">{a.nilai}</dd></div>)}
+  </dl>
+  <p class="small muted sumber">Sumber angka: {sumber}</p>
+</article>
+<style>
+  .kasus { background: var(--bseo-raised); border: 1px solid var(--bseo-line); border-radius: var(--bseo-radius-card); padding: var(--bseo-space-6); }
+  .status { margin-bottom: var(--bseo-space-4); }
+  ul { margin: 0 0 var(--bseo-space-5); padding-left: 1.2em; }
+  .angka { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: var(--bseo-space-4); margin: 0 0 var(--bseo-space-4); padding: var(--bseo-space-4); background: var(--bseo-primary-soft); border-radius: var(--bseo-radius-md); }
+  dd { margin: 0; font-size: 1.75rem; font-weight: var(--bseo-font-weight-heavy); color: var(--bseo-primary); }
+  .sumber { margin: 0; }
+</style>

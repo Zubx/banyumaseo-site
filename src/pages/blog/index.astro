@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import KartuArtikel from '../../components/KartuArtikel.astro';
+import { breadcrumb } from '../../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/blog/', label: 'Blog' }];
+const artikel = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base
+  title="Blog: Panduan Website dan Google untuk UMKM | Banyumaseo"
+  description="Panduan praktis untuk pemilik usaha di Banyumas: biaya website, Google Maps, dan kapan perlu website sendiri."
+  schema={[{ '@type': 'Blog', name: 'Blog Banyumaseo' }, breadcrumb(crumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={crumbs} />
+      <h1 style="margin-top: var(--bseo-space-5)">Panduan website dan Google untuk UMKM</h1>
+      <p class="lead narrow">Panduan seputar website, Google, dan Google Maps untuk pemilik usaha, ditulis dengan bahasa sehari-hari.</p>
+      <div class="grid-3">
+        {artikel.map((a) => <KartuArtikel href={`/blog/${a.id}/`} judul={a.data.title} ringkas={a.data.description} tanggal={a.data.pubDate} menit={a.data.menit} />)}
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+{
+  "name": "banyumaseo-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "predev": "node design-system/build.js",
+    "dev": "astro dev",
+    "prebuild": "node design-system/build.js",
+    "build": "astro build",
+    "preview": "astro preview",
+    "tokens": "node design-system/build.js",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "astro": "^7.5.2"
+  }
+}

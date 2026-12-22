@@ -1,0 +1,22 @@
+---
+import IkonChat from './IkonChat.astro';
+import { waLink } from '../config';
+interface Props { judul: string; isi: string; ctaLabel?: string; ctaPesan?: string }
+const { judul, isi, ctaLabel = 'Chat WA sekarang', ctaPesan } = Astro.props;
+---
+<section class="cta">
+  <div class="container inner">
+    <div>
+      <h2>{judul}</h2>
+      <p>{isi}</p>
+    </div>
+    <a class="btn btn--wa" href={waLink(ctaPesan)} rel="noopener"><IkonChat />{ctaLabel}</a>
+  </div>
+</section>
+<style>
+  .cta { background: var(--bseo-primary); color: var(--bseo-on-primary); padding-block: var(--bseo-space-8); }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bseo-space-5); }
+  h2 { margin-bottom: var(--bseo-space-2); }
+  p { margin: 0; opacity: .92; max-width: 56ch; }
+  .btn--wa { box-shadow: 0 0 0 2px var(--bseo-on-primary); }
+</style>

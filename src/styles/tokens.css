@@ -1,0 +1,62 @@
+/* Dihasilkan oleh design-system/build.js dari tokens.json. Jangan diedit manual. */
+:root {
+  --bseo-paper: #FBFAF7;
+  --bseo-surface: #F2EFE8;
+  --bseo-raised: #FFFFFF;
+  --bseo-ink: #15171C;
+  --bseo-muted: #575B63;
+  --bseo-line: #E3DFD6;
+  --bseo-wa: #0B7A3E;
+  --bseo-on-wa: #FFFFFF;
+  --bseo-status-good-bg: #DDF3E4;
+  --bseo-status-good-fg: #0E5A2B;
+  --bseo-status-warning-bg: #FFF1C7;
+  --bseo-status-warning-fg: #7A4D00;
+  --bseo-status-critical-bg: #FDE0E0;
+  --bseo-status-critical-fg: #A31F1F;
+  --bseo-font-family: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+  --bseo-font-size-h1: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);
+  --bseo-font-size-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --bseo-font-size-h3: 1.25rem;
+  --bseo-font-size-lead: clamp(1.125rem, 1.05rem + .4vw, 1.3125rem);
+  --bseo-font-size-body: 1.0625rem;
+  --bseo-font-size-small: .875rem;
+  --bseo-font-size-label: .75rem;
+  --bseo-font-weight-regular: 400;
+  --bseo-font-weight-medium: 500;
+  --bseo-font-weight-bold: 700;
+  --bseo-font-weight-heavy: 800;
+  --bseo-font-leading-tight: 1.15;
+  --bseo-font-leading-body: 1.6;
+  --bseo-space-1: 4px;
+  --bseo-space-2: 8px;
+  --bseo-space-3: 12px;
+  --bseo-space-4: 16px;
+  --bseo-space-5: 24px;
+  --bseo-space-6: 32px;
+  --bseo-space-7: 48px;
+  --bseo-space-8: 64px;
+  --bseo-space-9: 96px;
+  --bseo-radius-card: 16px;
+  --bseo-radius-md: 10px;
+  --bseo-radius-sm: 6px;
+  --bseo-radius-pill: 999px;
+  --bseo-shadow-card: 0 1px 2px rgba(21,23,28,.06), 0 4px 16px rgba(21,23,28,.06);
+  --bseo-shadow-focus: 0 0 0 3px var(--bseo-paper), 0 0 0 5px var(--bseo-primary);
+  --bseo-layout-max: 1120px;
+  --bseo-layout-narrow: 720px;
+  /* palet default: serayu */
+  --bseo-primary: #0B5D6B;
+  --bseo-on-primary: #FFFFFF;
+  --bseo-primary-soft: #DDEFEE;
+  --bseo-accent: #F2A93B;
+  --bseo-on-accent: #15171C;
+}
+
+[data-palette="serayu"] {
+  --bseo-primary: #0B5D6B;
+  --bseo-on-primary: #FFFFFF;
+  --bseo-primary-soft: #DDEFEE;
+  --bseo-accent: #F2A93B;
+  --bseo-on-accent: #15171C;
+}

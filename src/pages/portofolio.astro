@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import { breadcrumb } from '../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/portofolio/', label: 'Portofolio' }];
+// Diisi dari hasil ukur nyata (Lighthouse mobile). null = belum diukur, blok angka tidak tampil.
+const ukur: { tanggal: string; skor: { label: string; nilai: string }[] } | null = null;
+---
+<Base
+  title="Portofolio dan Contoh Website | Banyumaseo"
+  description="Contoh hasil kerja Banyumaseo: skor kecepatan, struktur SEO, dan website untuk usaha lokal yang bisa Anda buka dan tes sendiri."
+  schema={[{ '@type': 'CollectionPage', name: 'Portofolio Banyumaseo' }, breadcrumb(crumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={crumbs} />
+      <h1 style="margin-top: var(--bseo-space-5)">Portofolio</h1>
+      <p class="lead narrow">Banyumaseo mulai menerima klien Januari 2027. Proyek klien akan kami tampilkan di sini setelah pemiliknya memberi izin. Untuk sekarang, ini hasil kerja yang bisa Anda buka dan tes sendiri.</p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container grid-2">
+      <div>
+        <h2>Situs ini: banyumaseo.id</h2>
+        <p>Situs ini kami buat dengan Astro dan ditayangkan di Cloudflare Pages. Font disimpan di server sendiri supaya halaman cepat dibuka, dan data usaha untuk Google (schema) serta sitemap sudah terpasang.</p>
+        <p>Silakan tes di <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>: masukkan alamat situs ini, lalu lihat hasil untuk seluler.</p>
+      </div>
+      <div class="kotak">
+        {ukur ? (
+          <>
+            <div class="skor">{ukur.skor.map((s) => <div><p class="small muted">{s.label}</p><p class="nilai tabular">{s.nilai}</p></div>)}</div>
+            <p class="small muted">Sumber: Lighthouse seluler, diukur {ukur.tanggal}.</p>
+          </>
+        ) : (
+          <p class="muted">Skor Lighthouse akan kami cantumkan di sini setelah situs tayang di domain resminya, supaya angkanya diukur dari server sungguhan.</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Pengalaman sebelumnya</h2>
+      <p>Sebelum Banyumaseo, Zubair mengurus SEO dan migrasi website di sebuah perusahaan software B2B. Ceritanya ada di <a href="/tentang/">halaman Tentang</a>.</p>
+    </div>
+  </section>
+
+  <CtaBlok judul="Mau jadi klien pertama?" isi="Dua klien pertama mendapat potongan harga 25%. Sebagai gantinya, hasil kerjanya boleh kami tampilkan di halaman ini." ctaPesan="Halo Banyumaseo, saya tertarik harga khusus klien pertama." />
+</Base>
+
+<style>
+  .skor { display: grid; gap: var(--bseo-space-4); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: var(--bseo-space-4); }
+  .skor p { margin: 0; }
+  .nilai { font-size: 2rem; font-weight: var(--bseo-font-weight-heavy); color: var(--bseo-primary); }
+</style>

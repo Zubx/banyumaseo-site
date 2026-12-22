@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import KartuPaket from '../components/KartuPaket.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import { paketSeo } from '../data/paket';
+import { faq, breadcrumb, layanan } from '../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/jasa-seo/', label: 'Jasa SEO' }];
+const pesanCek = 'Halo Banyumaseo, tolong cek website saya: ';
+const tanya = [
+  { t: 'Kapan hasilnya mulai terlihat?', j: 'Perbaikan teknis biasanya kelihatan dalam beberapa minggu. Kenaikan jumlah pencarian umumnya baru terasa setelah 2–3 bulan, makanya kontrak minimal 3 bulan.' },
+  { t: 'Kalau saya berhenti langganan?', j: 'Website, artikel, dan akun Google tetap milik Anda. Tidak ada yang kami tarik atau hapus.' },
+  { t: 'Website saya dibuat orang lain, bisa dibantu?', j: 'Bisa. Kami butuh akses Search Console dan akses untuk mengedit website. Sebelumnya kami cek dulu kondisinya, gratis.' },
+  { t: 'Apa bedanya dengan iklan Google?', j: 'Iklan berhenti tampil begitu Anda berhenti bayar. SEO butuh waktu lebih lama, tapi hasilnya tidak langsung hilang saat kontrak selesai.' },
+  { t: 'Usaha saya kecil, perlu SEO?', j: 'Perlu, kalau calon pembeli Anda mencari lewat Google atau Google Maps sebelum datang. Bisa mulai dari paket Rawat, atau minta cek gratis dulu.' },
+];
+const angka = [
+  { label: 'Klik dari Google', ini: '214', lalu: '162' },
+  { label: 'Tampil di pencarian', ini: '5.870', lalu: '4.310' },
+  { label: 'Posisi rata-rata', ini: '14,2', lalu: '18,9' },
+  { label: 'Halaman terindeks', ini: '23', lalu: '19' },
+];
+---
+<Base
+  title="Jasa SEO Purwokerto, Mulai Rp1 Juta per Bulan | Banyumaseo"
+  description="Jasa SEO bulanan untuk UMKM di Banyumas: Search Console, Google Business Profile, dan artikel. Laporan tiap bulan, tanpa janji pasti halaman 1."
+  schema={[
+    layanan('Jasa SEO bulanan', 'Search engine optimization', '/jasa-seo/', paketSeo.map((p) => ({ nama: p.nama, harga: p.hargaAngka, perBulan: true }))),
+    faq(tanya),
+    breadcrumb(crumbs),
+  ]}
+>
+  <div class="container hero-crumb"><Breadcrumb items={crumbs} /></div>
+  <Hero
+    eyebrow="Jasa SEO Purwokerto dan Banyumas"
+    judul="Jasa SEO bulanan untuk usaha lokal di Banyumas"
+    sub="Kami merawat website dan profil Google Maps usaha Anda setiap bulan supaya lebih mudah ditemukan calon pembeli. Tiap bulan Anda menerima laporan: apa yang dikerjakan dan angka dari Google Search Console."
+    ctaLabel="Cek website saya, gratis"
+    ctaPesan={pesanCek}
+    sekunder={{ href: '#paket', label: 'Lihat paket' }}
+    bukti={['Kontrak minimal 3 bulan, tidak harus setahun', 'Akun Google tetap milik Anda', 'Laporan 1 halaman tiap bulan']}
+  />
+
+  <section class="section section--soft">
+    <div class="container narrow">
+      <h2>Soal jaminan halaman 1</h2>
+      <p>Kami tidak bisa menjamin website Anda masuk halaman 1 Google, dan penyedia jasa lain pun tidak bisa. Urutan hasil pencarian ditentukan Google. Google sendiri mengingatkan pemilik usaha agar berhati-hati dengan jasa SEO yang menjanjikan peringkat.</p>
+      <p>Yang bisa kami pastikan adalah laporan pekerjaan setiap bulan, plus akses Search Console supaya Anda bisa melihat angkanya kapan saja tanpa perlu bertanya ke kami.</p>
+      <p class="small muted">Sumber: <a href="https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=id" rel="noopener">Google Search Central, "Apakah Anda membutuhkan SEO?"</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="paket">
+    <div class="container">
+      <h2>Paket SEO bulanan</h2>
+      <div class="grid-3">
+        {paketSeo.map((p) => <KartuPaket {...p} />)}
+      </div>
+      <p class="small muted catatan narrow">Kontrak minimal 3 bulan, karena SEO butuh waktu. Perubahan di Search Console biasanya mulai terlihat setelah 2–3 bulan.</p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>Contoh laporan bulanan</h2>
+      <p class="narrow">Laporannya hanya satu halaman dan dikirim tiap awal bulan. Semua angkanya diambil dari Google Search Console milik Anda.</p>
+      <div class="laporan kotak">
+        <p><span class="status status--warning"><span aria-hidden="true">⏸</span>Contoh tampilan, angkanya fiktif</span></p>
+        <div class="angka">
+          {angka.map((a) => (
+            <div>
+              <p class="small muted">{a.label}</p>
+              <p class="nilai tabular">{a.ini}</p>
+              <p class="small muted tabular">bulan lalu {a.lalu}</p>
+            </div>
+          ))}
+        </div>
+        <h3>Pekerjaan bulan ini</h3>
+        <ul class="centang">
+          <li>2 artikel baru: "servis AC Purwokerto" dan "harga servis AC per unit"</li>
+          <li>Perbaikan judul dan deskripsi halaman layanan</li>
+          <li>12 foto baru di Google Business Profile</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Usaha lokal sebaiknya mulai dari Google Maps</h2>
+      <p>Banyak orang mencari "bengkel terdekat" atau "servis AC terdekat" di Google Maps sebelum membuka website mana pun. Karena itu, di semua paket kami ikut merawat Google Business Profile Anda: kategori, foto, jam buka, sampai cara meminta ulasan dari pembeli.</p>
+      <p class="tautan-bawah"><a href="/blog/cara-muncul-di-google-maps-purwokerto/">Panduan muncul di Google Maps →</a> <a href="/jasa-pembuatan-website/">Belum punya website? →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container narrow">
+      <h2>Pertanyaan seputar SEO</h2>
+      <Faq items={tanya} />
+    </div>
+  </section>
+
+  <CtaBlok judul="Cek website Anda, gratis" isi="Kirim alamat website atau nama usaha Anda di Google Maps. Kami balas dengan 3 hal yang paling perlu diperbaiki." ctaLabel="Minta cek gratis" ctaPesan={pesanCek} />
+</Base>
+
+<style>
+  .laporan { margin-top: var(--bseo-space-5); }
+  .angka { display: grid; gap: var(--bseo-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); background: var(--bseo-primary-soft); border-radius: var(--bseo-radius-md); padding: var(--bseo-space-5); margin-bottom: var(--bseo-space-5); }
+  .angka p { margin: 0; }
+  .nilai { font-size: 1.75rem; font-weight: var(--bseo-font-weight-heavy); color: var(--bseo-primary); }
+</style>

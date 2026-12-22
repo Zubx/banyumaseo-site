@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import LangkahProses from '../components/LangkahProses.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import { langkahRingkas } from '../data/paket';
+import { breadcrumb } from '../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/proses/', label: 'Proses kerja' }];
+const rinci = [
+  { judul: '1. Konsultasi (gratis)', isi: 'Kita ngobrol lewat WA sekitar 15 menit: usaha Anda apa, siapa pembelinya, dan apa yang sudah Anda punya (Instagram, Google Maps, atau website lama). Kalau ternyata belum perlu website, kami sampaikan apa adanya.' },
+  { judul: '2. Penawaran tertulis', isi: 'Isinya rincian pekerjaan, harga, jadwal, dan daftar bahan yang perlu Anda siapkan. Penawaran berlaku 14 hari, dan belum ada biaya apa pun sampai Anda setuju.' },
+  { judul: '3. Pengerjaan', isi: 'Kami mulai bekerja setelah DP 50% masuk dan bahan lengkap. Draf pertama kami kirim berupa link yang bisa Anda buka di HP kapan saja. Revisi maksimal 2 kali.' },
+  { judul: '4. Serah terima', isi: 'Website tayang di domain Anda. Kami serahkan semua akses (domain, hosting, Search Console, Google Business Profile), catatan skor kecepatan, dan panduan singkat cara mengedit. Pelunasan dilakukan di tahap ini.' },
+];
+const siapkan = ['Logo, kalau sudah ada', '5–15 foto usaha atau produk', 'Nomor WA dan alamat', 'Sedikit teks tentang usaha dan layanan Anda', 'Contoh website yang Anda suka (tidak wajib)'];
+---
+<Base
+  title="Proses Kerja: Dari Chat WA sampai Website Jadi | Banyumaseo"
+  description="Empat tahap dari konsultasi gratis sampai serah terima: bahan yang perlu disiapkan, jadwal, cara bayar, dan apa saja yang Anda terima."
+  schema={[breadcrumb(crumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={crumbs} />
+      <h1 style="margin-top: var(--bseo-space-5)">Dari chat WhatsApp sampai website jadi</h1>
+      <p class="lead narrow">Ada empat tahap, dan semuanya bisa lewat WhatsApp. Anda tidak perlu datang ke kantor atau ikut rapat.</p>
+      <div style="margin-top: var(--bseo-space-7)"><LangkahProses langkah={langkahRingkas} /></div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container narrow">
+      {rinci.map((r) => <div class="langkah"><h2>{r.judul}</h2><p>{r.isi}</p></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <div class="kotak">
+        <h2>Bahan yang perlu disiapkan</h2>
+        <ul class="centang">{siapkan.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="kotak">
+        <h2>Setelah website jadi</h2>
+        <p>Anda bisa mengurusnya sendiri dengan panduan dari kami, atau lanjut pakai <a href="/jasa-seo/">paket SEO bulanan</a>. Tidak ada kewajiban.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBlok judul="Mulai konsultasi" isi="Ceritakan usaha Anda lewat WhatsApp. Gratis, tanpa kewajiban." />
+</Base>
+
+<style>
+  .langkah + .langkah { margin-top: var(--bseo-space-6); }
+  .langkah h2 { font-size: var(--bseo-font-size-h3); }
+  .langkah p { margin: 0; }
+  .kotak h2 { font-size: var(--bseo-font-size-h3); }
+</style>

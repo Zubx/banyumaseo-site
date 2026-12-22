@@ -1,0 +1,22 @@
+---
+// FAQ dengan <details> (tanpa JavaScript). JSON-LD FAQPage dipasang komponen Seo di Fase 4 dari data yang sama.
+interface Props { items: { t: string; j: string }[] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((it) => (
+    <details>
+      <summary>{it.t}</summary>
+      <p>{it.j}</p>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { display: grid; gap: var(--bseo-space-3); }
+  details { background: var(--bseo-raised); border: 1px solid var(--bseo-line); border-radius: var(--bseo-radius-md); padding: 0 var(--bseo-space-5); }
+  summary { cursor: pointer; padding: var(--bseo-space-4) 0; font-weight: var(--bseo-font-weight-bold); list-style: none; display: flex; justify-content: space-between; gap: var(--bseo-space-4); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--bseo-primary); font-weight: var(--bseo-font-weight-heavy); font-size: 1.25rem; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  p { margin: 0 0 var(--bseo-space-4); color: var(--bseo-muted); }
+</style>

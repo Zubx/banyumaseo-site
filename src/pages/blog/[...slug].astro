@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import CtaBlok from '../../components/CtaBlok.astro';
+import { breadcrumb, ORG_ID } from '../../lib/schema';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const artikel = await getCollection('blog', ({ data }) => !data.draft);
+  return artikel.map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const path = `/blog/${a.id}/`;
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/blog/', label: 'Blog' }, { href: path, label: a.data.title }];
+const tgl = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+const namaJasa = { '/jasa-pembuatan-website/': 'jasa pembuatan website', '/jasa-seo/': 'paket SEO bulanan', '/': 'layanan Banyumaseo' }[a.data.tautanJasa];
+---
+<Base
+  title={a.data.title}
+  description={a.data.description}
+  ogType="article"
+  tanpaAkhiran
+  schema={[
+    {
+      '@type': 'BlogPosting',
+      headline: a.data.title,
+      description: a.data.description,
+      datePublished: a.data.pubDate.toISOString().slice(0, 10),
+      dateModified: (a.data.updatedDate ?? a.data.pubDate).toISOString().slice(0, 10),
+      author: { '@id': new URL('/tentang/#orang', SITE.url).href },
+      publisher: { '@id': ORG_ID },
+      mainEntityOfPage: new URL(path, SITE.url).href,
+      inLanguage: 'id',
+    },
+    breadcrumb(crumbs),
+  ]}
+>
+  <article class="section">
+    <div class="container narrow">
+      <Breadcrumb items={crumbs} />
+      <h1 style="margin-top: var(--bseo-space-5)">{a.data.title}</h1>
+      <p class="small muted">Oleh <a href="/tentang/">{SITE.pemilik.nama}</a> · <time datetime={a.data.pubDate.toISOString().slice(0, 10)}>{tgl(a.data.pubDate)}</time>{a.data.updatedDate && <> · diperbarui {tgl(a.data.updatedDate)}</>} · {a.data.menit} menit baca</p>
+      <div class="isi"><Content /></div>
+      <p class="kotak lanjut">Butuh bantuan? Lihat <a href={a.data.tautanJasa}>{namaJasa}</a> kami, atau tanya langsung lewat WhatsApp.</p>
+    </div>
+  </article>
+  <CtaBlok judul="Tanya soal usaha Anda" isi={`Konsultasi gratis lewat WhatsApp. Kami balas di hari yang sama pada jam kerja.`} />
+</Base>
+
+<style>
+  .isi { margin-top: var(--bseo-space-6); }
+  .isi :global(h2) { font-size: 1.5rem; margin-top: var(--bseo-space-7); }
+  .isi :global(h3) { margin-top: var(--bseo-space-6); }
+  .isi :global(ul), .isi :global(ol) { padding-left: 1.3em; margin: 0 0 var(--bseo-space-4); }
+  .isi :global(li) { margin-bottom: var(--bseo-space-2); }
+  .isi :global(table) { width: 100%; border-collapse: collapse; margin: var(--bseo-space-5) 0; font-size: var(--bseo-font-size-small); }
+  .isi :global(th), .isi :global(td) { border-bottom: 1px solid var(--bseo-line); padding: var(--bseo-space-2) var(--bseo-space-3); text-align: left; vertical-align: top; }
+  .isi :global(blockquote) { margin: var(--bseo-space-5) 0; padding: var(--bseo-space-4) var(--bseo-space-5); background: var(--bseo-primary-soft); border-radius: var(--bseo-radius-md); }
+  .isi :global(blockquote p:last-child) { margin: 0; }
+  .lanjut { margin-top: var(--bseo-space-7); }
+</style>

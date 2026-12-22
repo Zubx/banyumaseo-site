@@ -1,0 +1,40 @@
+---
+// Hero halaman: eyebrow, judul (H1), subjudul, satu CTA WA, dan bukti kecil (fakta yang bisa dicek).
+import IkonChat from './IkonChat.astro';
+import { waLink } from '../config';
+interface Props {
+  eyebrow?: string;
+  judul: string;
+  sub: string;
+  ctaLabel?: string;
+  ctaPesan?: string;
+  sekunder?: { href: string; label: string };
+  bukti?: string[];
+}
+const { eyebrow, judul, sub, ctaLabel = 'Chat WA, gratis konsultasi', ctaPesan, sekunder, bukti = [] } = Astro.props;
+---
+<section class="hero section">
+  <div class="container">
+    <div class="narrow">
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{judul}</h1>
+      <p class="lead">{sub}</p>
+      <div class="aksi">
+        <a class="btn btn--wa" href={waLink(ctaPesan)} rel="noopener"><IkonChat />{ctaLabel}</a>
+        {sekunder && <a class="btn btn--secondary" href={sekunder.href}>{sekunder.label}</a>}
+      </div>
+      {bukti.length > 0 && (
+        <ul class="bukti">
+          {bukti.map((b) => <li><span aria-hidden="true">✓</span> {b}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .hero { padding-block: var(--bseo-space-8); }
+  @media (min-width: 900px) { .hero { padding-block: var(--bseo-space-9) var(--bseo-space-8); } }
+  .aksi { display: flex; flex-wrap: wrap; gap: var(--bseo-space-3); margin-top: var(--bseo-space-5); }
+  .bukti { list-style: none; padding: 0; margin: var(--bseo-space-6) 0 0; display: flex; flex-wrap: wrap; gap: var(--bseo-space-2) var(--bseo-space-5); color: var(--bseo-muted); font-size: var(--bseo-font-size-small); font-weight: var(--bseo-font-weight-medium); }
+  .bukti span { color: var(--bseo-primary); font-weight: var(--bseo-font-weight-heavy); }
+</style>

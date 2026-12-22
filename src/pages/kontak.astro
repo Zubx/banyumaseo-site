@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import IkonChat from '../components/IkonChat.astro';
+import { breadcrumb } from '../lib/schema';
+import { SITE, waLink, waTampil, waPlaceholder } from '../config';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/kontak/', label: 'Kontak' }];
+const bantu = ['Nama usaha dan kotanya', 'Alamat website atau akun Instagram, kalau ada', 'Kebutuhan Anda: website baru, perbaikan website, atau SEO'];
+---
+<Base
+  title="Kontak: Chat WhatsApp Banyumaseo"
+  description="Hubungi Banyumaseo lewat WhatsApp atau email. Melayani Purwokerto, Banyumas, dan klien online di seluruh Indonesia."
+  schema={[{ '@type': 'ContactPage', name: 'Kontak Banyumaseo' }, breadcrumb(crumbs)]}
+>
+  <section class="section">
+    <div class="container narrow">
+      <Breadcrumb items={crumbs} />
+      <h1 style="margin-top: var(--bseo-space-5)">Hubungi kami</h1>
+      <p class="lead">Paling cepat lewat WhatsApp. Ceritakan jenis usaha Anda dan apa yang dibutuhkan. Pesan dibalas di hari yang sama selama jam kerja ({SITE.jamKerja}).</p>
+      <p><a class="btn btn--wa besar" href={waLink()} rel="noopener"><IkonChat />Chat WhatsApp</a></p>
+      <dl class="kontak">
+        {!waPlaceholder && <><dt>WhatsApp</dt><dd class="tabular">{waTampil}</dd></>}
+        <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+        <dt>Area</dt><dd>Purwokerto dan seluruh Kabupaten Banyumas. Di luar Banyumas dilayani online.</dd>
+        <dt>Jam kerja</dt><dd>{SITE.jamKerja}</dd>
+      </dl>
+    </div>
+  </section>
+  <section class="section section--surface">
+    <div class="container narrow">
+      <h2>Agar bisa langsung kami bantu, sertakan:</h2>
+      <ul class="centang">{bantu.map((b) => <li>{b}</li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .besar { font-size: 1.125rem; padding: 14px 26px; }
+  .kontak { display: grid; grid-template-columns: max-content 1fr; gap: var(--bseo-space-3) var(--bseo-space-5); margin-top: var(--bseo-space-6); }
+  dt { font-weight: var(--bseo-font-weight-bold); }
+  dd { margin: 0; }
+</style>

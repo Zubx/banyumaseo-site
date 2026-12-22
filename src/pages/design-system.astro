@@ -1,0 +1,188 @@
+---
+// Panduan visual design system (noindex, tidak masuk sitemap). Memakai komponen asli situs.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import KartuPaket from '../components/KartuPaket.astro';
+import LangkahProses from '../components/LangkahProses.astro';
+import StudiKasus from '../components/StudiKasus.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import KartuArtikel from '../components/KartuArtikel.astro';
+import tokens from '../../design-system/tokens.json';
+
+const palettes = Object.entries(tokens.palettes).map(([id, p]) => ({
+  id,
+  label: p.$label,
+  desc: p.$description,
+  warna: Object.entries(p).filter(([k]) => !k.startsWith('$')).map(([k, v]) => ({ nama: k, nilai: (v as { $value: string }).$value })),
+}));
+const netral = ['paper', 'surface', 'raised', 'ink', 'muted', 'line', 'wa'].map((k) => ({ nama: k, nilai: (tokens.color as Record<string, { $value: string }>)[k].$value }));
+const def = tokens.$defaultPalette;
+---
+<Base title="Design system" description="Panduan visual Banyumaseo: warna, tipografi, komponen." noindex palette={def}>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={[{ href: '/', label: 'Beranda' }, { label: 'Design system' }]} />
+      <h1 style="margin-top: 16px">Design system Banyumaseo</h1>
+      <p class="lead narrow">Satu halaman untuk meninjau warna, huruf, dan komponen. Palet: Serayu. Semua pasangan warna sudah lolos kontras WCAG (dicek <code>build.js</code> setiap build).</p>
+
+      <div class="pilih" role="group" aria-label="Pilih palet">
+        {palettes.map((p) => (
+          <button type="button" class="opsi" data-set={p.id} aria-pressed={p.id === def ? 'true' : 'false'}>
+            <span class="titik">{p.warna.filter((w) => ['primary', 'primary-soft', 'accent'].includes(w.nama)).map((w) => <i style={`background:${w.nilai}`}></i>)}</span>
+            <strong>{p.label}</strong>
+            <span class="small muted">{p.desc}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>1. Warna</h2>
+      <h3>Palet Serayu</h3>
+      <div class="swatch-grid">
+        {['primary', 'on-primary', 'primary-soft', 'accent', 'on-accent'].map((n) => (
+          <div class="swatch"><span class="chip" style={`background: var(--bseo-${n})`}></span><code>--bseo-{n}</code></div>
+        ))}
+      </div>
+      <h3 style="margin-top: 32px">Netral (sama di semua palet)</h3>
+      <div class="swatch-grid">
+        {netral.map((w) => (
+          <div class="swatch"><span class="chip" style={`background:${w.nilai}`}></span><code>--bseo-{w.nama}</code><span class="small muted">{w.nilai}</span></div>
+        ))}
+      </div>
+      <p class="small muted" style="margin-top: 24px">Aturan: aksen hanya untuk badge dan sorotan kecil, tidak pernah untuk teks. Tombol WhatsApp selalu hijau gelap <code>--bseo-wa</code>, apa pun paletnya. Status selalu ikon + label.</p>
+      <p><span class="status status--good"><span aria-hidden="true">✓</span>Terindeks</span> <span class="status status--warning"><span aria-hidden="true">⏸</span>Menunggu klien</span> <span class="status status--critical"><span aria-hidden="true">!</span>Error di Search Console</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>2. Tipografi</h2>
+      <p class="muted">Manrope Variable, self-hosted (tidak memanggil Google Fonts). Judul memakai bobot 800, isi 400, label 700.</p>
+      <div class="tipo">
+        <div><span class="small muted">h1 · fluid 36–60px · 800</span><p style="font-size: var(--bseo-font-size-h1); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0">Ditemukan di Google</p></div>
+        <div><span class="small muted">h2 · fluid 28–40px · 800</span><p style="font-size: var(--bseo-font-size-h2); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin: 0">Paket SEO bulanan</p></div>
+        <div><span class="small muted">h3 · 20px · 700</span><p style="font-size: var(--bseo-font-size-h3); font-weight: 700; margin: 0">Laporan yang bisa Anda cek sendiri</p></div>
+        <div><span class="small muted">lead · fluid 18–21px</span><p class="lead" style="margin: 0">Kami membuat website yang cepat dan rapi di mata Google, lalu melaporkan angkanya setiap bulan.</p></div>
+        <div><span class="small muted">body · 17px · 400 · line-height 1.6</span><p style="margin: 0">Domain dan hosting atas nama Anda. Kami hanya mengerjakan dan menyerahkan aksesnya saat selesai.</p></div>
+        <div><span class="small muted">small · 14px</span><p class="small" style="margin: 0">Sumber angka: Google Search Console, 28 hari terakhir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>3. Tombol dan badge</h2>
+      <p class="demo-row">
+        <a class="btn btn--primary" href="#">Tombol utama</a>
+        <a class="btn btn--secondary" href="#">Tombol sekunder</a>
+        <a class="btn btn--wa" href="#">Chat WA</a>
+        <span class="badge">Paling sering dipilih</span>
+      </p>
+      <p class="small muted">Satu halaman satu ajakan: tombol WA. Tombol utama dipakai untuk aksi lain (lihat paket, baca studi kasus).</p>
+    </div>
+  </section>
+
+  <h2 class="container" style="padding-top: 64px">4. Hero</h2>
+  <Hero
+    eyebrow="Jasa website dan SEO di Purwokerto"
+    judul="Website usaha Anda, ditemukan orang Banyumas di Google"
+    sub="Kami membuat website yang cepat dan rapi di mata Google, lalu melaporkan angkanya setiap bulan. Tanpa janji peringkat, dengan angka yang bisa Anda cek sendiri."
+    sekunder={{ href: '#paket', label: 'Lihat paket' }}
+    bukti={['Domain atas nama Anda', 'Skor kecepatan diukur saat serah terima', 'Laporan bulanan dari Search Console']}
+  />
+
+  <section class="section section--surface" id="paket">
+    <div class="container">
+      <h2>5. Kartu paket</h2>
+      <div class="grid-3">
+        <KartuPaket nama="Landing page" untuk="Satu halaman untuk usaha yang baru mulai" harga="Rp800 ribu" isi={['1 halaman, tampil rapi di HP', 'Tombol WhatsApp', 'SEO dasar + Google Search Console', 'Revisi 2 kali']} waktu="Selesai ±1-2 minggu setelah bahan lengkap" />
+        <KartuPaket nama="Company profile" untuk="5-7 halaman untuk usaha yang ingin dipercaya" harga="Rp2 juta" isi={['5-7 halaman', 'Google Business Profile', 'Form kontak + tombol WA', 'Panduan edit singkat']} waktu="Selesai ±3-4 minggu setelah bahan lengkap" unggulan />
+        <KartuPaket nama="SEO Rawat" untuk="Website sudah ada, ingin dijaga" harga="Rp1 juta" satuan="/bulan" isi={['Cek Search Console', 'Perbaikan teknis kecil', 'Update Google Business Profile', 'Laporan 1 halaman']} waktu="Kontrak minimal 3 bulan" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>6. Langkah proses</h2>
+      <LangkahProses langkah={[
+        { judul: 'Ngobrol dulu', isi: 'Chat WA 15 menit: usaha Anda, siapa pembelinya, apa yang sudah ada.' },
+        { judul: 'Penawaran tertulis', isi: 'Isi pekerjaan, harga, dan jadwal. Berlaku 14 hari.' },
+        { judul: 'Dikerjakan', isi: 'Draf pertama, lalu 2 kali revisi. Anda melihat progresnya di link preview.' },
+        { judul: 'Serah terima', isi: 'Semua akses atas nama Anda, plus skor kecepatan dan SEO yang tercatat.' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container grid-2">
+      <div>
+        <h2>7. Studi kasus</h2>
+        <p class="muted">Angka selalu dengan sumbernya. Demo fiktif wajib berlabel "Contoh".</p>
+      </div>
+      <StudiKasus
+        contoh
+        judul="Toko oleh-oleh di Purwokerto"
+        masalah="Belum punya website; pembeli luar kota mencari di Google dan menemukan toko lain."
+        dikerjakan={['Company profile 6 halaman', 'Google Business Profile diverifikasi', '2 artikel per bulan']}
+        angka={[{ nilai: '98', label: 'Skor Lighthouse mobile' }, { nilai: '1,1 dtk', label: 'Waktu muat (LCP)' }, { nilai: '+340', label: 'Tampil di Google / bulan' }]}
+        sumber="data contoh untuk demo komponen"
+      />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>8. FAQ</h2>
+      <Faq items={[
+        { t: 'Apakah website saya pasti muncul di halaman 1 Google?', j: 'Tidak ada yang bisa menjamin itu, termasuk kami. Yang kami jamin: pekerjaan yang dilaporkan setiap bulan dan angka Search Console yang bisa Anda buka sendiri.' },
+        { t: 'Domain dan hosting atas nama siapa?', j: 'Atas nama Anda. Kami mendaftarkan dan mengerjakan, lalu menyerahkan semua aksesnya saat selesai.' },
+        { t: 'Bisa edit sendiri setelah jadi?', j: 'Bisa untuk teks dan foto. Anda mendapat panduan edit singkat saat serah terima.' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>9. Kartu artikel</h2>
+      <div class="grid-3">
+        <KartuArtikel href="#" judul="Cara muncul di Google Maps untuk usaha di Purwokerto" ringkas="Langkah mendaftarkan Google Business Profile sampai terverifikasi." tanggal={new Date('2027-01-10')} menit={6} />
+        <KartuArtikel href="#" judul="Berapa biaya membuat website UMKM di 2027?" ringkas="Rincian biaya domain, hosting, dan jasa, supaya tidak kaget." tanggal={new Date('2027-01-17')} menit={8} />
+        <KartuArtikel href="#" judul="Website atau Instagram dulu?" ringkas="Kapan cukup Instagram, kapan butuh website sendiri." tanggal={new Date('2027-01-24')} menit={5} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBlok judul="10. Blok ajakan" isi="Ceritakan usaha Anda lewat WhatsApp. Konsultasi gratis, tanpa kewajiban." />
+</Base>
+
+<style>
+  .pilih { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 32px; }
+  .opsi { text-align: left; font: inherit; color: inherit; background: var(--bseo-raised); border: 2px solid var(--bseo-line); border-radius: var(--bseo-radius-card); padding: 20px; cursor: pointer; display: grid; gap: 6px; }
+  .opsi[aria-pressed='true'] { border-color: var(--bseo-ink); box-shadow: var(--bseo-shadow-card); }
+  .titik { display: flex; gap: 6px; }
+  .titik i { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+  .swatch-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+  .swatch { display: grid; gap: 4px; }
+  .chip { height: 72px; border-radius: var(--bseo-radius-md); border: 1px solid var(--bseo-line); }
+  code { font-size: .8125rem; }
+  .tipo { display: grid; gap: 24px; margin-top: 24px; }
+  .tipo > div { display: grid; gap: 4px; border-bottom: 1px solid var(--bseo-line); padding-bottom: 16px; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .grid-3 { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; margin-top: 16px; }
+  .grid-2 { display: grid; gap: 32px; }
+  @media (min-width: 900px) { .grid-2 { grid-template-columns: 1fr 1.6fr; } }
+</style>
+
+<script>
+  const tombol = document.querySelectorAll<HTMLButtonElement>('[data-set]');
+  tombol.forEach((b) => b.addEventListener('click', () => {
+    document.documentElement.dataset.palette = b.dataset.set;
+    tombol.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+</script>

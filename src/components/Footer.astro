@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { SITE, waLink } from '../config';
+const tahun = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container grid">
+    <div>
+      <Logo />
+      <p class="muted small">{SITE.tagline}. Melayani {SITE.area}, juga klien dari seluruh Indonesia secara online.</p>
+    </div>
+    <nav aria-label="Jasa">
+      <p class="head">Jasa</p>
+      <ul>
+        <li><a href="/jasa-pembuatan-website/">Pembuatan website</a></li>
+        <li><a href="/jasa-seo/">SEO bulanan</a></li>
+        <li><a href="/proses/">Proses kerja</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Tentang">
+      <p class="head">Banyumaseo</p>
+      <ul>
+        <li><a href="/tentang/">Tentang</a></li>
+        <li><a href="/portofolio/">Portofolio</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="head">Kontak</p>
+      <ul>
+        <li><a href={waLink()} rel="noopener">WhatsApp</a></li>
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li class="muted">{SITE.area}</li>
+        <li class="muted">{SITE.jamKerja}</li>
+      </ul>
+    </div>
+  </div>
+  <div class="container legal small muted">© {tahun} {SITE.nama}</div>
+</footer>
+<style>
+  .footer { background: var(--bseo-surface); padding-block: var(--bseo-space-8) var(--bseo-space-6); margin-top: 0; }
+  .grid { display: grid; gap: var(--bseo-space-6); grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .grid { grid-template-columns: 2fr 1fr 1fr 1.4fr; } }
+  .head { font-weight: var(--bseo-font-weight-bold); margin-bottom: var(--bseo-space-3); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--bseo-space-2); }
+  a { color: var(--bseo-ink); }
+  .legal { border-top: 1px solid var(--bseo-line); margin-top: var(--bseo-space-7); padding-top: var(--bseo-space-5); }
+</style>

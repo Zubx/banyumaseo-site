@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import KartuPaket from '../components/KartuPaket.astro';
+import LangkahProses from '../components/LangkahProses.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import { paketWebsite, langkahRingkas } from '../data/paket';
+import { faq, breadcrumb, layanan } from '../lib/schema';
+
+const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/jasa-pembuatan-website/', label: 'Jasa pembuatan website' }];
+const tanya = [
+  { t: 'Apa saja yang perlu saya siapkan?', j: 'Logo (kalau ada), foto usaha atau produk, nomor WA, alamat, dan sedikit teks tentang usaha Anda. Daftar lengkapnya kami kirim setelah penawaran disetujui.' },
+  { t: 'Bisa pakai WordPress?', j: 'Bisa, kalau Anda ingin mengedit isi website sendiri lewat dashboard. Kalau tidak, kami sarankan situs statis: lebih cepat dan hosting-nya bisa gratis. Pilihan yang paling cocok kami tulis di penawaran.' },
+  { t: 'Bagaimana cara bayarnya?', j: 'DP 50% di awal, sisanya dilunasi saat serah terima.' },
+  { t: 'Setelah website jadi, siapa yang mengurus?', j: 'Anda bisa mengurusnya sendiri dengan panduan dari kami, atau lanjut pakai paket SEO bulanan.' },
+  { t: 'Pilih domain .id atau .com?', j: '.id cocok untuk usaha yang pasarnya di Indonesia, syaratnya KTP. .com bisa jadi pilihan kalau nama .id sudah dipakai orang. Kami bantu cek nama yang masih tersedia.' },
+];
+const banding = [
+  ['Domain dan hosting', 'Sering atas nama penyedia', 'Atas nama Anda'],
+  ['SEO', 'Biasanya tidak diurus', 'Judul, deskripsi, info usaha, Search Console'],
+  ['Google Maps', 'Tidak termasuk', 'Google Business Profile (company profile)'],
+  ['Kecepatan', 'Tidak diukur', 'Skor Lighthouse dicatat saat serah terima'],
+  ['Setelah jadi', 'Selesai begitu saja', 'Bisa lanjut dirawat lewat paket SEO'],
+];
+const cocok = [
+  { judul: 'Toko oleh-oleh dan kuliner', isi: 'Wisatawan biasanya mencari di Google dulu sebelum mampir ke Purwokerto.' },
+  { judul: 'Usaha jasa', isi: 'Bengkel, salon, servis AC, les privat. Calon pelanggan biasanya mengetik "bengkel terdekat" atau "salon terdekat".' },
+  { judul: 'Usaha yang kirim ke luar kota', isi: 'Website bisa jadi katalog yang tinggal dikirim lewat WhatsApp.' },
+];
+---
+<Base
+  title="Jasa Pembuatan Website Purwokerto, Mulai Rp800 Ribu | Banyumaseo"
+  description="Landing page dan company profile untuk UMKM Banyumas. SEO dasar, Google Business Profile, domain atas nama Anda. Mulai Rp800 ribu, selesai 1–4 minggu."
+  schema={[
+    layanan('Jasa pembuatan website', 'Pembuatan website', '/jasa-pembuatan-website/', paketWebsite.map((p) => ({ nama: p.nama, harga: p.hargaAngka }))),
+    faq(tanya),
+    breadcrumb(crumbs),
+  ]}
+>
+  <div class="container hero-crumb"><Breadcrumb items={crumbs} /></div>
+  <Hero
+    eyebrow="Jasa pembuatan website Purwokerto"
+    judul="Jasa pembuatan website untuk UMKM di Purwokerto"
+    sub="Landing page atau company profile yang rapi di HP, cepat dibuka, dan sudah disiapkan untuk Google sejak awal. Harga mulai Rp800 ribu."
+    ctaPesan="Halo Banyumaseo, saya mau tanya soal pembuatan website."
+    sekunder={{ href: '#paket', label: 'Lihat harga' }}
+    bukti={['Domain atas nama Anda', '2 kali revisi', 'Selesai 1–4 minggu']}
+  />
+
+  <section class="section section--surface" id="paket">
+    <div class="container">
+      <h2>Pilihan paket</h2>
+      <div class="grid-2">
+        {paketWebsite.map((p) => <KartuPaket {...p} />)}
+      </div>
+      <p class="small muted catatan narrow">Harga belum termasuk domain dan hosting. Keduanya Anda bayar sendiri supaya terdaftar atas nama Anda (domain .id sekitar Rp250 ribu per tahun). Teks dan foto disiapkan oleh Anda. Kalau butuh bantuan menulis teks, biayanya kami cantumkan di penawaran.</p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>Apa bedanya dengan website murah?</h2>
+      <p class="narrow">Website seharga Rp300 ribuan biasanya berupa template yang tinggal diganti teksnya, dan disimpan di hosting milik penyedia. Kalau Anda hanya butuh alamat web untuk ditaruh di kartu nama, itu sudah cukup. Ini perbandingannya dengan paket kami:</p>
+      <div class="scroll">
+        <table class="tabel">
+          <thead><tr><th scope="col"></th><th scope="col">Template murah</th><th scope="col">Banyumaseo</th></tr></thead>
+          <tbody>
+            {banding.map(([a, b, c]) => <tr><th scope="row">{a}</th><td class="muted">{b}</td><td><strong>{c}</strong></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Cocok untuk usaha seperti ini</h2>
+      <div class="grid-3">
+        {cocok.map((c) => <div class="kotak"><h3>{c.judul}</h3><p class="muted">{c.isi}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>Alur pengerjaan</h2>
+      <LangkahProses langkah={langkahRingkas} />
+      <p class="tautan-bawah"><a href="/proses/">Detail proses dan bahan yang perlu disiapkan →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Pertanyaan seputar pembuatan website</h2>
+      <Faq items={tanya} />
+      <p class="tautan-bawah"><a href="/blog/biaya-membuat-website-umkm/">Rincian biaya domain, hosting, dan jasa →</a></p>
+    </div>
+  </section>
+
+  <CtaBlok judul="Masih bingung pilih paket?" isi="Kirim jenis usaha Anda lewat WhatsApp, nanti kami bantu pilihkan. Kalau ternyata usaha Anda belum perlu website, kami juga akan bilang." />
+</Base>

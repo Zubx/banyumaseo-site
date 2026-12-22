@@ -1,0 +1,10 @@
+---
+// Wordmark: "Banyuma" + "seo". Bagian "seo" memakai warna primary.
+interface Props { href?: string }
+const { href = '/' } = Astro.props;
+---
+<a class="logo" href={href} aria-label="Banyumaseo, ke beranda">Banyuma<span>seo</span></a>
+<style>
+  .logo { font-weight: var(--bseo-font-weight-heavy); font-size: 1.375rem; letter-spacing: -0.03em; color: var(--bseo-ink); text-decoration: none; }
+  .logo span { color: var(--bseo-primary); }
+</style>

@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import KartuPaket from '../components/KartuPaket.astro';
+import LangkahProses from '../components/LangkahProses.astro';
+import Faq from '../components/Faq.astro';
+import CtaBlok from '../components/CtaBlok.astro';
+import { paketWebsite, paketSeo, langkahRingkas } from '../data/paket';
+import { faq } from '../lib/schema';
+import { SITE } from '../config';
+
+const tanya = [
+  { t: 'Berapa biaya bikin website untuk UMKM?', j: 'Landing page mulai Rp800 ribu, company profile mulai Rp2 juta, sekali bayar. Domain dan hosting Anda bayar sendiri supaya terdaftar atas nama Anda. Domain .id sekitar Rp250 ribu per tahun.' },
+  { t: 'Apakah website saya pasti masuk halaman 1 Google?', j: 'Tidak ada yang bisa menjamin itu, termasuk kami, karena urutan hasil pencarian ditentukan Google. Yang bisa kami pastikan: tiap bulan Anda tahu apa saja yang kami kerjakan, dan angkanya bisa Anda lihat langsung di Search Console.' },
+  { t: 'Berapa lama pengerjaannya?', j: 'Landing page 1–2 minggu, company profile 3–4 minggu. Waktunya dihitung setelah bahan seperti teks, foto, dan logo lengkap.' },
+  { t: 'Usaha saya di luar Banyumas, bisa?', j: 'Bisa. Semua pengerjaan lewat WhatsApp, dan hasilnya bisa Anda lihat lewat link sebelum website tayang.' },
+  { t: 'Sudah punya website, bisa dibantu SEO-nya saja?', j: 'Bisa, lewat paket SEO bulanan. Sebelumnya kami cek dulu kondisi website Anda, gratis.' },
+];
+const masalah = [
+  { judul: 'Tidak muncul di Google', isi: 'Calon pembeli mengetik "toko kue Purwokerto", yang keluar malah toko lain.' },
+  { judul: 'Punya website, tapi sepi', isi: 'Dulu sempat dibuat, lalu dibiarkan. Sekarang lambat dibuka dan jarang dikunjungi.' },
+  { judul: 'Sudah bayar jasa, hasilnya tidak jelas', isi: 'Tidak ada laporan, tidak ada angka yang bisa dicek.' },
+];
+---
+<Base
+  title="Jasa Website dan SEO Purwokerto, Banyumas | Banyumaseo"
+  description="Jasa pembuatan website dan SEO untuk UMKM di Purwokerto dan Banyumas. Website mulai Rp800 ribu, domain atas nama Anda, laporan bulanan dari Search Console."
+  schema={[{ '@type': 'WebSite', name: SITE.nama, url: SITE.url, inLanguage: 'id' }, faq(tanya)]}
+>
+  <Hero
+    eyebrow="Jasa website dan SEO di Purwokerto"
+    judul="Biar usaha Anda mudah ditemukan di Google"
+    sub="Kami membuatkan website yang cepat dibuka di HP dan siap dibaca Google, lalu merawatnya setiap bulan. Tiap bulan Anda menerima laporan singkat: apa yang dikerjakan dan bagaimana angkanya."
+    ctaLabel="Konsultasi gratis via WA"
+    sekunder={{ href: '#paket', label: 'Lihat paket' }}
+    bukti={['Domain atas nama Anda', 'Kecepatan website diukur saat serah terima', 'Laporan bulanan dari Google Search Console']}
+  />
+
+  <section class="section section--surface">
+    <div class="container">
+      <h2>Pernah mengalami ini?</h2>
+      <div class="grid-3">
+        {masalah.map((m) => <div class="kotak"><h3>{m.judul}</h3><p class="muted">{m.isi}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="paket">
+    <div class="container">
+      <h2>Paket dan harga</h2>
+      <div class="grid-3">
+        {[...paketWebsite, paketSeo[0]].map((p) => <KartuPaket {...p} />)}
+      </div>
+      <p class="tautan-bawah"><a href="/jasa-pembuatan-website/">Detail jasa pembuatan website →</a> <a href="/jasa-seo/">Lihat semua paket SEO →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="container">
+      <h2>Janji kami</h2>
+      <div class="grid-2">
+        <div class="kotak">
+          <h3>Bisa kami pastikan</h3>
+          <ul class="centang">
+            <li>Laporan pekerjaan setiap bulan</li>
+            <li>Akses Google Search Console, jadi Anda bisa melihat angkanya sendiri</li>
+            <li>Domain, hosting, dan akun Google terdaftar atas nama Anda</li>
+            <li>Skor kecepatan website dicatat saat serah terima</li>
+          </ul>
+        </div>
+        <div class="kotak">
+          <h3>Tidak bisa kami janjikan</h3>
+          <p>Posisi "pasti halaman 1 Google". Urutan hasil pencarian ditentukan Google, jadi penyedia jasa mana pun tidak bisa menjaminnya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Cara kerjanya</h2>
+      <LangkahProses langkah={langkahRingkas} />
+      <p class="tautan-bawah"><a href="/proses/">Lihat detail prosesnya →</a></p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container narrow">
+      <h2>Contoh hasil kerja</h2>
+      <p>Website yang sedang Anda buka ini kami buat sendiri. Kecepatannya bisa Anda tes di <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a>.</p>
+      <p>Untuk dua klien pertama, kami beri potongan harga 25%. Syaratnya, hasil kerjanya boleh kami tampilkan di portofolio.</p>
+      <p><a class="btn btn--primary" href="/portofolio/">Lihat portofolio</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Pertanyaan yang sering diajukan</h2>
+      <Faq items={tanya} />
+    </div>
+  </section>
+
+  <CtaBlok judul="Mau konsultasi dulu?" isi={`Chat kami di WhatsApp, gratis dan tanpa kewajiban apa pun. Pesan dibalas di hari yang sama selama jam kerja (${SITE.jamKerja}).`} ctaLabel="Chat via WhatsApp" />
+</Base>
+

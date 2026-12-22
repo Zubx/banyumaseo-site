@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import IkonChat from './IkonChat.astro';
+import { waLink } from '../config';
+const nav = [
+  { href: '/jasa-pembuatan-website/', label: 'Jasa Website' },
+  { href: '/jasa-seo/', label: 'Jasa SEO' },
+  { href: '/proses/', label: 'Proses' },
+  { href: '/portofolio/', label: 'Portofolio' },
+  { href: '/blog/', label: 'Blog' },
+];
+const here = Astro.url.pathname;
+---
+<header class="header">
+  <div class="container bar">
+    <Logo />
+    <nav aria-label="Utama" class="nav-desktop">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={here.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <a class="btn btn--wa cta" href={waLink()} rel="noopener"><IkonChat />Chat WA</a>
+    <details class="nav-mobile">
+      <summary aria-label="Buka menu">Menu</summary>
+      <nav aria-label="Utama (seluler)">
+        <ul>
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/kontak/">Kontak</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .header { border-bottom: 1px solid var(--bseo-line); background: var(--bseo-paper); position: sticky; top: 0; z-index: 20; }
+  .bar { display: flex; align-items: center; gap: var(--bseo-space-5); min-height: 68px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .nav-desktop { margin-left: auto; display: none; }
+  .nav-desktop ul { display: flex; gap: var(--bseo-space-5); }
+  .nav-desktop a { color: var(--bseo-ink); text-decoration: none; font-weight: var(--bseo-font-weight-medium); }
+  .nav-desktop a:hover, .nav-desktop a[aria-current='page'] { color: var(--bseo-primary); text-decoration: underline; }
+  .cta { display: none; padding: 9px 16px; }
+  .nav-mobile { margin-left: auto; position: relative; }
+  .nav-mobile summary { list-style: none; cursor: pointer; font-weight: var(--bseo-font-weight-bold); padding: 8px 14px; border: 2px solid var(--bseo-ink); border-radius: var(--bseo-radius-md); }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .nav-mobile nav { position: absolute; right: 0; top: calc(100% + 8px); background: var(--bseo-raised); border: 1px solid var(--bseo-line); border-radius: var(--bseo-radius-card); box-shadow: var(--bseo-shadow-card); padding: var(--bseo-space-3); min-width: 220px; }
+  .nav-mobile a { display: block; padding: 10px 12px; color: var(--bseo-ink); text-decoration: none; border-radius: var(--bseo-radius-sm); }
+  .nav-mobile a:hover { background: var(--bseo-surface); }
+  @media (min-width: 900px) {
+    .nav-desktop, .cta { display: flex; }
+    .nav-mobile { display: none; }
+  }
+</style>
