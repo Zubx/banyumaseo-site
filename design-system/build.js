@@ -1,4 +1,4 @@
-// Build design token Banyumaseo.
+// Build design token BanyumaSEO.
 // tokens.json -> src/styles/tokens.css, lalu hitung kontras WCAG semua pasangan warna untuk
 // setiap palet dan tulis tabelnya ke DESIGN_SYSTEM.md (di antara penanda KONTRAS:start/end).
 // Keluar dengan kode 1 kalau ada pasangan yang tidak lolos, sehingga `npm run build` ikut gagal.

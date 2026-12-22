@@ -1,5 +1,6 @@
 ---
 // Layout dasar semua halaman: meta SEO, Open Graph, JSON-LD (organisasi di semua halaman + schema halaman).
+import fs from 'node:fs';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -15,12 +16,15 @@ interface Props {
   palette?: string;
   schema?: object[];
   ogType?: 'website' | 'article';
-  tanpaAkhiran?: boolean; // artikel blog: judul sudah panjang, tanpa " | Banyumaseo"
+  tanpaAkhiran?: boolean; // artikel blog: judul sudah panjang, tanpa " | BanyumaSEO"
 }
 const { title, description, noindex = false, palette, schema = [], ogType = 'website', tanpaAkhiran = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
 const fullTitle = tanpaAkhiran || title.includes(SITE.nama) ? title : `${title} | ${SITE.nama}`;
-const ogImage = new URL('/og.png', Astro.site ?? SITE.url).href;
+// Gambar OG per halaman dari scripts/buat-gambar.py: /og/<slug>.png, slug dari path ("/" = beranda, "/blog/x/" = blog-x).
+const ogSlug = Astro.url.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'beranda';
+const ogFile = fs.existsSync(`${process.cwd()}/public/og/${ogSlug}.png`) ? `/og/${ogSlug}.png` : '/og.png';
+const ogImage = new URL(ogFile, Astro.site ?? SITE.url).href;
 const ld = { '@context': 'https://schema.org', '@graph': [organisasi(), ...schema] };
 ---
 <!doctype html>

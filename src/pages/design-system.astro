@@ -20,11 +20,11 @@ const palettes = Object.entries(tokens.palettes).map(([id, p]) => ({
 const netral = ['paper', 'surface', 'raised', 'ink', 'muted', 'line', 'wa'].map((k) => ({ nama: k, nilai: (tokens.color as Record<string, { $value: string }>)[k].$value }));
 const def = tokens.$defaultPalette;
 ---
-<Base title="Design system" description="Panduan visual Banyumaseo: warna, tipografi, komponen." noindex palette={def}>
+<Base title="Design system" description="Panduan visual BanyumaSEO: warna, tipografi, komponen." noindex palette={def}>
   <section class="section">
     <div class="container">
       <Breadcrumb items={[{ href: '/', label: 'Beranda' }, { label: 'Design system' }]} />
-      <h1 style="margin-top: 16px">Design system Banyumaseo</h1>
+      <h1 style="margin-top: 16px">Design system BanyumaSEO</h1>
       <p class="lead narrow">Satu halaman untuk meninjau warna, huruf, dan komponen. Palet: Serayu. Semua pasangan warna sudah lolos kontras WCAG (dicek <code>build.js</code> setiap build).</p>
 
       <div class="pilih" role="group" aria-label="Pilih palet">
@@ -81,7 +81,7 @@ const def = tokens.$defaultPalette;
         <a class="btn btn--primary" href="#">Tombol utama</a>
         <a class="btn btn--secondary" href="#">Tombol sekunder</a>
         <a class="btn btn--wa" href="#">Chat WA</a>
-        <span class="badge">Paling sering dipilih</span>
+        <span class="badge">Kami sarankan</span>
       </p>
       <p class="small muted">Satu halaman satu ajakan: tombol WA. Tombol utama dipakai untuk aksi lain (lihat paket, baca studi kasus).</p>
     </div>

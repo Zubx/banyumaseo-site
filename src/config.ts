@@ -1,12 +1,12 @@
 // Data situs yang dipakai banyak halaman. Satu tempat; komponen membaca dari sini.
 export const SITE = {
-  nama: 'Banyumaseo',
+  nama: 'BanyumaSEO',
   url: 'https://banyumaseo.id', // domain usulan, belum dibeli (2026-12-22)
   tagline: 'Website UMKM yang bisa ditemukan di Google',
   area: 'Purwokerto dan Banyumas',
   // TODO sebelum launch: nomor WA bisnis asli (format 62...). Selama masih placeholder, nomor tidak dipasang di schema.
   wa: '6280000000000',
-  waPesan: 'Halo Banyumaseo, saya mau tanya soal website untuk usaha saya.',
+  waPesan: 'Halo BanyumaSEO, saya mau tanya soal website untuk usaha saya.',
   email: 'halo@banyumaseo.id',
   jamKerja: 'Senin-Sabtu 08.00-20.00 WIB',
   openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '20:00' },

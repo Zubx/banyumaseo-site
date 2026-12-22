@@ -9,30 +9,35 @@ export const paketWebsite: Paket[] = [
   {
     id: 'landing', nama: 'Landing page', untuk: 'Satu halaman, cocok untuk usaha yang baru mulai atau promosi satu produk',
     harga: 'Rp800 ribu', hargaAngka: 800000, satuan: 'sekali bayar',
-    isi: ['1 halaman, rapi dibuka di HP', 'Tombol WhatsApp dan peta lokasi', 'SEO dasar: judul, deskripsi, dan info usaha untuk Google', 'Didaftarkan ke Google Search Console', '2 kali revisi'],
+    isi: ['1 halaman, rapi dibuka di HP', 'Tombol WhatsApp dan peta lokasi', 'SEO dasar: judul, deskripsi, dan info usaha untuk Google', 'Didaftarkan ke Google Search Console', 'Hosting gratis di Cloudflare, tanpa biaya bulanan', '2 kali revisi'],
     waktu: 'Selesai 1–2 minggu setelah bahan lengkap',
   },
   {
     id: 'company-profile', nama: 'Company profile', untuk: '5–7 halaman untuk usaha yang ingin terlihat lebih meyakinkan',
     harga: 'Rp2 juta', hargaAngka: 2000000, satuan: 'sekali bayar', unggulan: true,
-    isi: ['5–7 halaman: beranda, tentang, layanan, galeri, kontak', 'Pembuatan atau perapian Google Business Profile', 'Form kontak dan tombol WhatsApp', 'SEO dasar di tiap halaman, plus Search Console', 'Panduan singkat cara mengedit', '2 kali revisi'],
+    isi: ['5–7 halaman: beranda, tentang, layanan, galeri, kontak', 'Pembuatan atau perapian Google Business Profile', 'Form kontak dan tombol WhatsApp', 'SEO dasar di tiap halaman, plus Search Console', 'Hosting gratis di Cloudflare, tanpa biaya bulanan', 'Panduan singkat cara mengedit', '2 kali revisi'],
     waktu: 'Selesai 3–4 minggu setelah bahan lengkap',
   },
 ];
 
 export const paketSeo: Paket[] = [
   {
-    id: 'rawat', nama: 'SEO Rawat', untuk: 'Untuk website yang sudah ada dan perlu dirawat', harga: 'Rp1 juta', hargaAngka: 1000000, satuan: '/bulan', perBulan: true,
-    isi: ['Pengecekan Search Console tiap bulan', 'Perbaikan teknis ringan', 'Update Google Business Profile: foto, info, jam buka', 'Laporan bulanan 1 halaman'],
+    id: 'google-maps', nama: 'Google Maps', untuk: 'Untuk usaha yang belum punya website, atau ingin mulai dari Google Maps', harga: 'Rp300 ribu', hargaAngka: 300000, satuan: '/bulan', perBulan: true,
+    isi: ['Perapian profil: kategori, deskripsi, jam buka, layanan', 'Unggah foto usaha dari Anda tiap bulan', '2 postingan update per bulan di profil', 'Link minta ulasan dan contoh balasan ulasan', 'Laporan 1 halaman: dilihat, telepon, permintaan rute'],
+    waktu: 'Kontrak minimal 3 bulan, tidak perlu punya website',
+  },
+  {
+    id: 'rawat', nama: 'SEO Rawat', untuk: 'Untuk website yang sudah ada dan perlu dirawat', harga: 'Rp500 ribu', hargaAngka: 500000, satuan: '/bulan', perBulan: true,
+    isi: ['Semua isi paket Google Maps', 'Pengecekan Search Console tiap bulan', 'Perbaikan teknis ringan di website', 'Laporan bulanan 1 halaman'],
     waktu: 'Kontrak minimal 3 bulan',
   },
   {
-    id: 'tumbuh', nama: 'SEO Tumbuh', untuk: 'Untuk usaha yang ingin muncul di lebih banyak pencarian', harga: 'Rp2,5 juta', hargaAngka: 2500000, satuan: '/bulan', perBulan: true, unggulan: true,
+    id: 'tumbuh', nama: 'SEO Tumbuh', untuk: 'Untuk usaha yang ingin muncul di lebih banyak pencarian', harga: 'Rp1,5 juta', hargaAngka: 1500000, satuan: '/bulan', perBulan: true, unggulan: true,
     isi: ['Semua isi paket Rawat', 'Riset kata kunci lokal', '2 artikel per bulan', 'Perbaikan 2 halaman lama per bulan', 'Penautan antarhalaman'],
     waktu: 'Kontrak minimal 3 bulan',
   },
   {
-    id: 'lengkap', nama: 'SEO Lengkap', untuk: 'Untuk usaha dengan persaingan ketat di Google', harga: 'Rp5 juta', hargaAngka: 5000000, satuan: '/bulan', perBulan: true,
+    id: 'lengkap', nama: 'SEO Lengkap', untuk: 'Untuk usaha dengan persaingan ketat di Google', harga: 'Rp3 juta', hargaAngka: 3000000, satuan: '/bulan', perBulan: true,
     isi: ['Semua isi paket Tumbuh', '4 artikel per bulan', 'Audit konten', 'Upaya mendapat tautan dari situs lain, 1 per bulan', 'Rapat bulanan (online)'],
     waktu: 'Kontrak minimal 3 bulan',
   },

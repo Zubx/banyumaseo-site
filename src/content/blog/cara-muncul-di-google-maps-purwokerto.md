@@ -69,4 +69,4 @@ Pastikan nama, alamat, dan nomor telepon usaha ditulis sama persis di Google Bus
 
 ## Butuh bantuan?
 
-Di semua paket [SEO bulanan Banyumaseo](/jasa-seo/), kami ikut merawat Google Business Profile Anda: kategori, foto, jam buka, sampai cara meminta ulasan. Kalau belum yakin profil Anda sudah benar, kirim nama usaha Anda lewat WhatsApp, nanti kami cek gratis.
+Kalau tidak sempat mengurusnya sendiri, [paket Google Maps BanyumaSEO](/jasa-seo/) Rp300 ribu per bulan merawat profil Anda: kategori, foto, postingan update, sampai cara meminta ulasan. Tidak perlu punya website. Kalau belum yakin profil Anda sudah benar, kirim nama usaha Anda lewat WhatsApp, nanti kami cek gratis.

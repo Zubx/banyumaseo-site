@@ -9,13 +9,13 @@ import { paketSeo } from '../data/paket';
 import { faq, breadcrumb, layanan } from '../lib/schema';
 
 const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/jasa-seo/', label: 'Jasa SEO' }];
-const pesanCek = 'Halo Banyumaseo, tolong cek website saya: ';
+const pesanCek = 'Halo BanyumaSEO, tolong cek website saya: ';
 const tanya = [
   { t: 'Kapan hasilnya mulai terlihat?', j: 'Perbaikan teknis biasanya kelihatan dalam beberapa minggu. Kenaikan jumlah pencarian umumnya baru terasa setelah 2–3 bulan, makanya kontrak minimal 3 bulan.' },
   { t: 'Kalau saya berhenti langganan?', j: 'Website, artikel, dan akun Google tetap milik Anda. Tidak ada yang kami tarik atau hapus.' },
   { t: 'Website saya dibuat orang lain, bisa dibantu?', j: 'Bisa. Kami butuh akses Search Console dan akses untuk mengedit website. Sebelumnya kami cek dulu kondisinya, gratis.' },
   { t: 'Apa bedanya dengan iklan Google?', j: 'Iklan berhenti tampil begitu Anda berhenti bayar. SEO butuh waktu lebih lama, tapi hasilnya tidak langsung hilang saat kontrak selesai.' },
-  { t: 'Usaha saya kecil, perlu SEO?', j: 'Perlu, kalau calon pembeli Anda mencari lewat Google atau Google Maps sebelum datang. Bisa mulai dari paket Rawat, atau minta cek gratis dulu.' },
+  { t: 'Usaha saya kecil, perlu SEO?', j: 'Perlu, kalau calon pembeli Anda mencari lewat Google atau Google Maps sebelum datang. Bisa mulai dari paket Google Maps Rp300 ribu per bulan, bahkan tanpa website, atau minta cek gratis dulu.' },
 ];
 const angka = [
   { label: 'Klik dari Google', ini: '214', lalu: '162' },
@@ -25,8 +25,8 @@ const angka = [
 ];
 ---
 <Base
-  title="Jasa SEO Purwokerto, Mulai Rp1 Juta per Bulan | Banyumaseo"
-  description="Jasa SEO bulanan untuk UMKM di Banyumas: Search Console, Google Business Profile, dan artikel. Laporan tiap bulan, tanpa janji pasti halaman 1."
+  title="Jasa SEO Purwokerto, Mulai Rp300 Ribu per Bulan | BanyumaSEO"
+  description="Jasa SEO bulanan untuk UMKM di Banyumas, mulai Rp300 ribu: Google Maps, Search Console, dan artikel. Laporan tiap bulan, tanpa janji pasti halaman 1."
   schema={[
     layanan('Jasa SEO bulanan', 'Search engine optimization', '/jasa-seo/', paketSeo.map((p) => ({ nama: p.nama, harga: p.hargaAngka, perBulan: true }))),
     faq(tanya),
@@ -56,7 +56,7 @@ const angka = [
   <section class="section" id="paket">
     <div class="container">
       <h2>Paket SEO bulanan</h2>
-      <div class="grid-3">
+      <div class="grid-2 paket-seo">
         {paketSeo.map((p) => <KartuPaket {...p} />)}
       </div>
       <p class="small muted catatan narrow">Kontrak minimal 3 bulan, karena SEO butuh waktu. Perubahan di Search Console biasanya mulai terlihat setelah 2–3 bulan.</p>
@@ -92,6 +92,7 @@ const angka = [
     <div class="container narrow">
       <h2>Usaha lokal sebaiknya mulai dari Google Maps</h2>
       <p>Banyak orang mencari "bengkel terdekat" atau "servis AC terdekat" di Google Maps sebelum membuka website mana pun. Karena itu, di semua paket kami ikut merawat Google Business Profile Anda: kategori, foto, jam buka, sampai cara meminta ulasan dari pembeli.</p>
+      <p>Belum punya website? Paket Google Maps cukup Rp300 ribu per bulan, khusus merawat profil usaha Anda di Google Maps.</p>
       <p class="tautan-bawah"><a href="/blog/cara-muncul-di-google-maps-purwokerto/">Panduan muncul di Google Maps →</a> <a href="/jasa-pembuatan-website/">Belum punya website? →</a></p>
     </div>
   </section>
@@ -108,6 +109,7 @@ const angka = [
 
 <style>
   .laporan { margin-top: var(--bseo-space-5); }
+  .paket-seo { align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
   .angka { display: grid; gap: var(--bseo-space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); background: var(--bseo-primary-soft); border-radius: var(--bseo-radius-md); padding: var(--bseo-space-5); margin-bottom: var(--bseo-space-5); }
   .angka p { margin: 0; }
   .nilai { font-size: 1.75rem; font-weight: var(--bseo-font-weight-heavy); color: var(--bseo-primary); }

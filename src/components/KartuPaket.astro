@@ -14,7 +14,7 @@ interface Props {
 const { nama, untuk, harga, satuan = 'sekali bayar', isi, waktu, unggulan = false } = Astro.props;
 ---
 <article class:list={['paket', { unggulan }]}>
-  {unggulan && <span class="badge">Paling sering dipilih</span>}
+  {unggulan && <span class="badge">Kami sarankan</span>}
   <h3>{nama}</h3>
   <p class="muted small">{untuk}</p>
   <p class="harga tabular"><span class="small muted">mulai</span> <strong>{harga}</strong> <span class="small muted">{satuan}</span></p>
@@ -22,7 +22,7 @@ const { nama, untuk, harga, satuan = 'sekali bayar', isi, waktu, unggulan = fals
     {isi.map((i) => <li><span aria-hidden="true">✓</span>{i}</li>)}
   </ul>
   {waktu && <p class="small muted waktu">{waktu}</p>}
-  <a class:list={['btn', unggulan ? 'btn--primary' : 'btn--secondary']} href={waLink(`Halo Banyumaseo, saya tertarik paket ${nama}.`)} rel="noopener"><IkonChat />Tanya paket ini</a>
+  <a class:list={['btn', unggulan ? 'btn--primary' : 'btn--secondary']} href={waLink(`Halo BanyumaSEO, saya tertarik paket ${nama}.`)} rel="noopener"><IkonChat />Tanya paket ini</a>
 </article>
 <style>
   .paket { position: relative; display: flex; flex-direction: column; background: var(--bseo-raised); border: 1px solid var(--bseo-line); border-radius: var(--bseo-radius-card); padding: var(--bseo-space-6); }
@@ -30,7 +30,7 @@ const { nama, untuk, harga, satuan = 'sekali bayar', isi, waktu, unggulan = fals
   .badge { position: absolute; top: -12px; left: var(--bseo-space-6); }
   h3 { margin-bottom: var(--bseo-space-1); }
   .harga { margin: var(--bseo-space-4) 0; }
-  .harga strong { font-size: 2rem; font-weight: var(--bseo-font-weight-heavy); letter-spacing: -0.02em; }
+  .harga strong { font-size: 2rem; font-weight: var(--bseo-font-weight-heavy); letter-spacing: -0.02em; white-space: nowrap; }
   ul { list-style: none; padding: 0; margin: 0 0 var(--bseo-space-5); display: grid; gap: var(--bseo-space-2); }
   li { display: flex; gap: var(--bseo-space-2); }
   li span { color: var(--bseo-primary); font-weight: var(--bseo-font-weight-heavy); }

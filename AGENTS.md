@@ -1,6 +1,6 @@
 # banyumaseo-site
 
-Website Banyumaseo (jasa website + SEO untuk UMKM Banyumas/Purwokerto). Catatan kerja, brand, paket-harga, dan klien ada di workspace privat `D:\Zub-Git\bnyms-claude\banyumaseo\` (baca `AGENTS.md` di sana untuk konteks dan aturan janji).
+Website BanyumaSEO (jasa website + SEO untuk UMKM Banyumas/Purwokerto). Catatan kerja, brand, paket-harga, dan klien ada di workspace privat `D:\Zub-Git\bnyms-claude\banyumaseo\` (baca `AGENTS.md` di sana untuk konteks dan aturan janji).
 
 ## Aturan
 
@@ -8,6 +8,7 @@ Website Banyumaseo (jasa website + SEO untuk UMKM Banyumas/Purwokerto). Catatan 
 - Klaim di halaman mengikuti `banyumaseo/_shared/aturan-janji.md` di workspace: tanpa janji peringkat, tanpa data BZone/SAB, demo fiktif berlabel "Contoh".
 - Data klien, penawaran, dan harga kontrak tidak masuk repo ini.
 - Sebelum push: `npm run build` lolos, dan grep `dist/` untuk "BZone"/"bzone.id" = 0 hasil.
+- Gambar OG/unggulan: `python -I scripts/buat-gambar.py` (gaya terang, dipilih user 2026-12-22) menulis `public/og/<slug>.png`; `Base.astro` memilih gambar per halaman dari path. Halaman baru: tambah baris di `HALAMAN` di skrip itu. Artikel blog terbaca otomatis. Gaya baru ditanyakan ke user dulu sebelum dijadikan template.
 
 ## Development
 

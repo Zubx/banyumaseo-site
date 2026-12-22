@@ -82,4 +82,4 @@ Jawaban dari lima pertanyaan ini lebih penting daripada selisih harga beberapa r
 
 Untuk landing page sederhana, siapkan biaya jasa ditambah domain sekitar Rp250 ribu per tahun. Untuk company profile yang disiapkan supaya muncul di Google, siapkan biaya jasa ditambah domain dan hosting tahunan.
 
-Di Banyumaseo, landing page mulai Rp800 ribu dan company profile mulai Rp2 juta, sekali bayar. Domain dan hosting tetap terdaftar atas nama Anda. Rinciannya ada di halaman [jasa pembuatan website](/jasa-pembuatan-website/).
+Di BanyumaSEO, landing page mulai Rp800 ribu dan company profile mulai Rp2 juta, sekali bayar. Hosting-nya gratis di Cloudflare, jadi biaya rutin Anda hanya domain. Domain dan akun hosting terdaftar atas nama Anda. Rinciannya ada di halaman [jasa pembuatan website](/jasa-pembuatan-website/).

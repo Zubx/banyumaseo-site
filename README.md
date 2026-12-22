@@ -1,6 +1,6 @@
 # banyumaseo-site
 
-Website Banyumaseo (jasa pembuatan website + SEO, Banyumas/Purwokerto). Astro, output statis, di-host di Cloudflare Pages.
+Website BanyumaSEO (jasa pembuatan website + SEO, Banyumas/Purwokerto). Astro, output statis, di-host di Cloudflare Pages.
 
 ## Jalankan
 

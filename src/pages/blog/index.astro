@@ -9,9 +9,9 @@ const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/blog/', label: 'Blog'
 const artikel = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <Base
-  title="Blog: Panduan Website dan Google untuk UMKM | Banyumaseo"
+  title="Blog: Panduan Website dan Google untuk UMKM | BanyumaSEO"
   description="Panduan praktis untuk pemilik usaha di Banyumas: biaya website, Google Maps, dan kapan perlu website sendiri."
-  schema={[{ '@type': 'Blog', name: 'Blog Banyumaseo' }, breadcrumb(crumbs)]}
+  schema={[{ '@type': 'Blog', name: 'Blog BanyumaSEO' }, breadcrumb(crumbs)]}
 >
   <section class="section">
     <div class="container">

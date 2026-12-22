@@ -24,6 +24,16 @@ const banding = [
   ['Kecepatan', 'Tidak diukur', 'Skor Lighthouse dicatat saat serah terima'],
   ['Setelah jadi', 'Selesai begitu saja', 'Bisa lanjut dirawat lewat paket SEO'],
 ];
+const rincian = [
+  ['Desain dan pembuatan website', 'Termasuk', 'Sekali bayar sesuai paket'],
+  ['Hosting (server)', 'Gratis', 'Website disimpan di Cloudflare paket gratis, atas nama akun Anda. Tidak ada biaya bulanan.'],
+  ['Sertifikat keamanan (HTTPS)', 'Gratis', 'Otomatis dari Cloudflare'],
+  ['Domain (.id atau .com)', 'Bayar sendiri', 'Sekitar Rp210–250 ribu per tahun, didaftarkan atas nama Anda. Kami bantu proses daftarnya.'],
+];
+const total = [
+  { paket: 'Landing page', tahun1: 'sekitar Rp1,05 juta', rumus: 'Rp800 ribu + domain sekitar Rp250 ribu' },
+  { paket: 'Company profile', tahun1: 'sekitar Rp2,25 juta', rumus: 'Rp2 juta + domain sekitar Rp250 ribu' },
+];
 const cocok = [
   { judul: 'Toko oleh-oleh dan kuliner', isi: 'Wisatawan biasanya mencari di Google dulu sebelum mampir ke Purwokerto.' },
   { judul: 'Usaha jasa', isi: 'Bengkel, salon, servis AC, les privat. Calon pelanggan biasanya mengetik "bengkel terdekat" atau "salon terdekat".' },
@@ -31,8 +41,8 @@ const cocok = [
 ];
 ---
 <Base
-  title="Jasa Pembuatan Website Purwokerto, Mulai Rp800 Ribu | Banyumaseo"
-  description="Landing page dan company profile untuk UMKM Banyumas. SEO dasar, Google Business Profile, domain atas nama Anda. Mulai Rp800 ribu, selesai 1–4 minggu."
+  title="Jasa Pembuatan Website Purwokerto, Mulai Rp800 Ribu | BanyumaSEO"
+  description="Landing page dan company profile untuk UMKM Banyumas, mulai Rp800 ribu. Hosting gratis di Cloudflare, domain atas nama Anda, SEO dasar dan Google Business Profile."
   schema={[
     layanan('Jasa pembuatan website', 'Pembuatan website', '/jasa-pembuatan-website/', paketWebsite.map((p) => ({ nama: p.nama, harga: p.hargaAngka }))),
     faq(tanya),
@@ -44,9 +54,9 @@ const cocok = [
     eyebrow="Jasa pembuatan website Purwokerto"
     judul="Jasa pembuatan website untuk UMKM di Purwokerto"
     sub="Landing page atau company profile yang rapi di HP, cepat dibuka, dan sudah disiapkan untuk Google sejak awal. Harga mulai Rp800 ribu."
-    ctaPesan="Halo Banyumaseo, saya mau tanya soal pembuatan website."
+    ctaPesan="Halo BanyumaSEO, saya mau tanya soal pembuatan website."
     sekunder={{ href: '#paket', label: 'Lihat harga' }}
-    bukti={['Domain atas nama Anda', '2 kali revisi', 'Selesai 1–4 minggu']}
+    bukti={['Hosting gratis, tanpa biaya bulanan', 'Domain atas nama Anda', 'Selesai 1–4 minggu']}
   />
 
   <section class="section section--surface" id="paket">
@@ -55,7 +65,22 @@ const cocok = [
       <div class="grid-2">
         {paketWebsite.map((p) => <KartuPaket {...p} />)}
       </div>
-      <p class="small muted catatan narrow">Harga belum termasuk domain dan hosting. Keduanya Anda bayar sendiri supaya terdaftar atas nama Anda (domain .id sekitar Rp250 ribu per tahun). Teks dan foto disiapkan oleh Anda. Kalau butuh bantuan menulis teks, biayanya kami cantumkan di penawaran.</p>
+      <p class="small muted catatan narrow">Teks dan foto disiapkan oleh Anda. Kalau butuh bantuan menulis teks, biayanya kami cantumkan di penawaran.</p>
+    </div>
+  </section>
+
+  <section class="section" id="biaya">
+    <div class="container">
+      <h2>Sudah termasuk apa saja?</h2>
+      <p class="narrow">Website kami simpan di Cloudflare paket gratis, jadi Anda tidak perlu menyewa server. Satu-satunya biaya rutin adalah domain, dibayar setahun sekali.</p>
+      <div class="grid-2 rincian">
+        {rincian.map(([a, b, c]) => <div class="kotak"><p class="komponen"><strong>{a}</strong><span class:list={['badge-biaya', { berbayar: b === 'Bayar sendiri' }]}>{b}</span></p><p class="small muted">{c}</p></div>)}
+      </div>
+      <h3 class="total-judul">Perkiraan total tahun pertama</h3>
+      <div class="grid-2">
+        {total.map((t) => <div class="kotak"><p class="small muted">{t.paket}</p><p class="total tabular">{t.tahun1}</p><p class="small muted">{t.rumus}. Tahun berikutnya cukup perpanjang domain, sekitar Rp250 ribu.</p></div>)}
+      </div>
+      <p class="small muted catatan narrow">Kalau Anda ingin memakai WordPress supaya bisa mengedit sendiri lewat dashboard, hosting-nya berbayar. Biayanya kami tulis di penawaran.</p>
     </div>
   </section>
 
@@ -65,7 +90,7 @@ const cocok = [
       <p class="narrow">Website seharga Rp300 ribuan biasanya berupa template yang tinggal diganti teksnya, dan disimpan di hosting milik penyedia. Kalau Anda hanya butuh alamat web untuk ditaruh di kartu nama, itu sudah cukup. Ini perbandingannya dengan paket kami:</p>
       <div class="scroll">
         <table class="tabel">
-          <thead><tr><th scope="col"></th><th scope="col">Template murah</th><th scope="col">Banyumaseo</th></tr></thead>
+          <thead><tr><th scope="col"></th><th scope="col">Template murah</th><th scope="col">BanyumaSEO</th></tr></thead>
           <tbody>
             {banding.map(([a, b, c]) => <tr><th scope="row">{a}</th><td class="muted">{b}</td><td><strong>{c}</strong></td></tr>)}
           </tbody>
@@ -74,7 +99,7 @@ const cocok = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--surface">
     <div class="container">
       <h2>Cocok untuk usaha seperti ini</h2>
       <div class="grid-3">
@@ -83,7 +108,7 @@ const cocok = [
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section">
     <div class="container">
       <h2>Alur pengerjaan</h2>
       <LangkahProses langkah={langkahRingkas} />
@@ -101,3 +126,13 @@ const cocok = [
 
   <CtaBlok judul="Masih bingung pilih paket?" isi="Kirim jenis usaha Anda lewat WhatsApp, nanti kami bantu pilihkan. Kalau ternyata usaha Anda belum perlu website, kami juga akan bilang." />
 </Base>
+
+<style>
+  .total-judul { margin-top: var(--bseo-space-6); }
+  .total { font-size: 1.75rem; font-weight: var(--bseo-font-weight-heavy); color: var(--bseo-primary); margin: var(--bseo-space-1) 0; }
+  .kotak p { margin-top: 0; }
+  .rincian { margin-top: var(--bseo-space-5); }
+  .komponen { display: flex; justify-content: space-between; align-items: baseline; gap: var(--bseo-space-3); margin-bottom: var(--bseo-space-2); }
+  .badge-biaya { flex-shrink: 0; font-size: 0.875rem; font-weight: var(--bseo-font-weight-bold); color: var(--bseo-primary); background: var(--bseo-primary-soft); border-radius: 999px; padding: 2px 12px; }
+  .badge-biaya.berbayar { color: var(--bseo-ink); background: var(--bseo-surface); }
+</style>

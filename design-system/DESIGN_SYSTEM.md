@@ -1,4 +1,4 @@
-# Design System Banyumaseo
+# Design System BanyumaSEO
 
 **Status:** v0.2 (2026-12-22). **Palet: Serayu** (dipilih user 2026-12-22). Pemilik: user.
 **Dipakai untuk:** website banyumaseo.id. Bukan untuk dokumen BZone/SAB.

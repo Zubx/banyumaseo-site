@@ -15,7 +15,7 @@ const { Content } = await render(a);
 const path = `/blog/${a.id}/`;
 const crumbs = [{ href: '/', label: 'Beranda' }, { href: '/blog/', label: 'Blog' }, { href: path, label: a.data.title }];
 const tgl = (d: Date) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-const namaJasa = { '/jasa-pembuatan-website/': 'jasa pembuatan website', '/jasa-seo/': 'paket SEO bulanan', '/': 'layanan Banyumaseo' }[a.data.tautanJasa];
+const namaJasa = { '/jasa-pembuatan-website/': 'jasa pembuatan website', '/jasa-seo/': 'paket SEO bulanan', '/': 'layanan BanyumaSEO' }[a.data.tautanJasa];
 ---
 <Base
   title={a.data.title}
